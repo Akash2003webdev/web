@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Love</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- Variable Definitions for Theme Consistency --- */
+      :root {
+        --color-primary: #d81b60; /* Deep Pink (Used for highlights/buttons) */
+        --color-secondary: #ffb7c5; /* Light Pink (Used for borders/accents) */
+        --color-background: #ffd1dc; /* Soft Pink (Main body background start) */
+        --color-text: #8a1c4a; /* Deep Red/Maroon (Main text color) */
+        --color-light: white;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--color-background),
+          var(--color-secondary)
+        );
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--color-text);
+        overflow-x: hidden;
+        /* Padding to account for the fixed navbar */
+        padding-top: 70px;
+        transition: padding-top 0.3s ease;
+      }
+
+      /* --- Navigation Bar --- */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        background: var(--color-light);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        z-index: 50;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 20px;
+      }
+
+      .nav-logo {
+        position: absolute;
+        left: 20px;
+        font-family: "Dancing Script", cursive;
+        font-size: 32px;
+        color: var(--color-primary);
+        line-height: 1;
+      }
+
+      .nav-tabs {
+        display: flex;
+        gap: 15px;
+        margin: 0;
+      }
+
+      .nav-tab {
+        background: none;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--color-text);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: none;
+      }
+
+      .nav-tab:hover {
+        background: var(--color-secondary);
+        color: var(--color-primary);
+        transform: translateY(-2px);
+      }
+
+      .nav-tab.active {
+        background: var(--color-primary);
+        color: var(--color-light);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        transform: none;
+      }
+
+      /* --- Password Modal/Welcome Screen --- */
+      .password-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 182, 193, 0.95);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        transition: opacity 0.5s ease;
+      }
+
+      .password-content {
+        background: var(--color-light);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+        animation: bounceIn 1s forwards;
+      }
+
+      .password-content h2 {
+        font-family: "Dancing Script", cursive;
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: var(--color-primary);
+      }
+
+      .password-input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid var(--color-secondary);
+        border-radius: 10px;
+        margin-bottom: 15px;
+        font-size: 16px;
+        text-align: center;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+
+      .password-input:focus {
+        border-color: var(--color-primary);
+      }
+
+      .submit-btn {
+        background: var(--color-primary);
+        color: var(--color-light);
+        border: none;
+        padding: 12px 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s, transform 0.2s;
+      }
+
+      .submit-btn:hover {
+        background: #b71550;
+        transform: scale(1.05);
+      }
+
+      .welcome-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--color-background),
+          var(--color-secondary)
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 99;
+        transition: opacity 0.8s ease;
+      }
+
+      /* --- Wavy Glow Animations (NEW) --- */
+      @keyframes wavy {
+        0% {
+          transform: translateY(0) scale(1);
+        }
+        25% {
+          transform: translateY(-5px) scale(1.01);
+        }
+        75% {
+          transform: translateY(5px) scale(1.01);
+        }
+        100% {
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes hue-shift {
+        0%,
+        100% {
+          filter: hue-rotate(0deg);
+          text-shadow: 0 0 10px var(--color-light),
+            0 0 20px var(--color-primary), 0 0 30px rgba(255, 0, 100, 0.5);
+        }
+        50% {
+          filter: hue-rotate(30deg);
+          text-shadow: 0 0 15px var(--color-light),
+            0 0 25px var(--color-primary), 0 0 40px rgba(255, 0, 100, 0.8);
+        }
+      }
+
+      .welcome-message {
+        font-family: "Dancing Script", cursive;
+        font-size: 48px;
+        color: var(--color-primary);
+        text-align: center;
+        /* Applying new animations */
+        animation: wavy 4s ease-in-out infinite alternate,
+          hue-shift 6s linear infinite;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      /* --- Main Content --- */
+      .container {
+        width: 100%;
+        max-width: 900px;
+        padding: 20px;
+        /* Adjusted margin to push content below the fixed navbar */
+        margin-top: 50px;
+      }
+
+      .content-area {
+        background: var(--color-light);
+        border-radius: 20px;
+        padding: 30px;
+        min-height: 400px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.5s ease forwards;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      /* Love Letter Tab */
+      .letter {
+        padding: 20px;
+        background: #fff5f7;
+        border-radius: 15px;
+        border: 2px dashed var(--color-secondary);
+        margin-bottom: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .letter-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .letter h3 {
+        font-family: "Dancing Script", cursive;
+        font-size: 28px;
+        color: var(--color-primary);
+      }
+
+      .letter-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+        padding-top: 0;
+      }
+
+      .letter.expanded .letter-content {
+        max-height: 1000px;
+        padding-top: 15px;
+      }
+
+      /* Music Tab */
+      .song {
+        background: #f8e8ee;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .song-icon {
+        font-size: 20px;
+        color: var(--color-light);
+        background: var(--color-primary);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .song-icon:hover {
+        background: #b71550;
+      }
+
+      .song-info h4 {
+        font-size: 18px;
+        margin-bottom: 5px;
+        color: var(--color-text);
+      }
+
+      .song-info p {
+        color: #888;
+        font-size: 14px;
+      }
+
+      /* Notes Tab */
+      .note {
+        background: #fce4ec;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border-left: 4px solid var(--color-primary);
+      }
+
+      /* --- Gallery Tab (UPDATED for 1:1 Aspect Ratio) --- */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+      }
+
+      .gallery-item {
+        border-radius: 10px;
+        overflow: hidden;
+        height: auto;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      /* NEW: Aspect Ratio Wrapper to force 1:1 square */
+      .gallery-image-wrapper {
+        padding-top: 100%; /* Creates the 1:1 ratio based on width */
+        position: relative;
+        width: 100%;
+      }
+
+      .gallery-item img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Ensures image fills the square container */
+        object-position: center; /* Centers the image content */
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.05);
+      }
+
+      /* --- Decorative Elements (Fixed Position) --- */
+      .heart,
+      .teddy-bear {
+        position: fixed;
+        z-index: -1;
+        opacity: 0.15;
+        pointer-events: none;
+      }
+
+      .heart {
+        color: var(--color-primary);
+        font-size: 24px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .teddy-bear {
+        font-size: 32px;
+        animation: float 8s ease-in-out infinite;
+      }
+
+      /* --- General Animations (Updated Float) --- */
+      @keyframes bounceIn {
+        0% {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-15px) rotate(5deg);
+        }
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+      }
+
+      /* --- Responsive Design --- */
+      @media (max-width: 768px) {
+        body {
+          /* Increased padding for wrapped navbar */
+          padding-top: 130px;
+        }
+
+        .welcome-message {
+          font-size: 36px;
+        }
+
+        /* Stacked/Wrapped Navbar */
+        .navbar {
+          height: auto;
+          flex-direction: column;
+          padding: 15px 10px;
+        }
+
+        .nav-logo {
+          position: static;
+          margin-bottom: 10px;
+        }
+
+        .nav-tabs {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav-tab {
+          padding: 8px 12px;
+          font-size: 14px;
+        }
+
+        .gallery {
+          /* Two columns on tablets/mobile, maintaining 1:1 aspect ratio */
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .gallery {
+          /* Single column for gallery on very small phones (still 1:1 ratio) */
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="password-modal" id="passwordModal">
+      <div class="password-content">
+        <h2>Enter the secret code</h2>
+        <input
+          type="password"
+          class="password-input"
+          id="passwordInput"
+          placeholder="Our special word..."
+        />
+        <button class="submit-btn" id="submitPassword">Enter</button>
+      </div>
+    </div>
+
+    <div class="welcome-screen" id="welcomeScreen">
+      <h1 class="welcome-message">Welcome my love, enjoy your stay</h1>
+    </div>
+
+    <div class="container" id="mainContent" style="display: none">
+      <nav class="navbar" id="navBar">
+        <div class="nav-logo">My Love's Place</div>
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-tab="love-letter">
+            <span>❤️</span> Letter
+          </button>
+          <button class="nav-tab" data-tab="music">
+            <span>🎵</span> Music
+          </button>
+          <button class="nav-tab" data-tab="notes">
+            <span>📝</span> Notes
+          </button>
+          <button class="nav-tab" data-tab="gallery">
+            <span>🌷</span> Gallery
+          </button>
+        </div>
+      </nav>
+
+      <div class="content-area">
+        <div class="tab-content active" id="love-letter">
+          <h2>My Dearest</h2>
+          <div class="letter" id="loveLetter">
+            <div class="letter-header">
+              <h3>A Letter For You</h3>
+              <span>👇 Click to open</span>
+            </div>
+            <div class="letter-content">
+              <p>My love,</p>
+              <p>
+                Every moment with you feels like a beautiful dream that I never
+                want to wake up from. Your smile lights up my darkest days, and
+                your laughter is the sweetest sound my heart knows. You’ve
+                filled my life with love, peace, and happiness. From our quiet
+                talks to our silly moments, everything with you feels special.
+                You’re not just a part of my life — you’re the best part of it.
+                And truly… “Ennavalea unkaga naan…” Everything I am, everything
+                I feel, is for you. No matter where life takes us, always
+                remember this — My heart belongs to you, Atsaya, today and
+                always.<br />
+                Forever yours
+              </p>
+
+              <p>Me</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="music">
+          <h2>Songs that remind me of you</h2>
+
+          <div class="song">
+            <button class="song-icon">🎵</button>
+            <div class="song-info">
+              <h4>unakaga_poranthene</h4>
+              <p>Love You di Kunthaniii</p>
+            </div>
+          </div>
+
+          <div class="song">
+            <button class="song-icon">🎵</button>
+            <div class="song-info">
+              <h4>Engeyo_Partha</h4>
+              <p>Miss You</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="notes">
+          <h2>Some reminders</h2>
+          <div class="note">
+            <p>Na Eppavom unkuda than Eruppen</p>
+          </div>
+          <div class="note">
+            <p>Nalla saputu Appothan nalla eruppa</p>
+          </div>
+          <div class="note">
+            <p>En life & Love Unaku Mattum than</p>
+          </div>
+        </div>
+
+        <div class="tab-content" id="gallery">
+          <h2>Memories For you..❤️</h2>
+          <div class="gallery">
+            <div class="gallery-item">
+              <div class="gallery-image-wrapper">
+                <img
+                  src="./img/1.jpg"
+                  alt="Bouquet of delicate pink roses with soft green leaves"
+                />
+              </div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-image-wrapper">
+                <img
+                  src="./img/6.jpg"
+                  alt="Beautiful pink tulips in a glass vase with morning dew"
+                />
+              </div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-image-wrapper">
+                <img
+                  src="./img/3.jpg"
+                  alt="Fluffy pink peony flowers with lush foliage"
+                />
+              </div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-image-wrapper">
+                <img
+                  src="./img/4.jpg"
+                  alt="Branch of pink cherry blossoms against a blue sky"
+                />
+              </div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-image-wrapper">
+                <img
+                  src="./img/7.jpg"
+                  alt="Cluster of light pink carnations with delicate petals"
+                />
+              </div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-image-wrapper">
+                <img
+                  src="./img/8.jpg"
+                  alt="Vibrant pink azalea flowers covering a garden bush"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="heart" style="top: 10%; left: 5%">❤️</div>
+    <div class="heart" style="top: 20%; right: 10%">❤️</div>
+    <div class="heart" style="bottom: 15%; left: 15%">❤️</div>
+    <div class="teddy-bear" style="top: 30%; left: 10%">🧸</div>
+    <div class="teddy-bear" style="bottom: 10%; right: 5%">🧸</div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Password check
+        const passwordModal = document.getElementById("passwordModal");
+        const welcomeScreen = document.getElementById("welcomeScreen");
+        const mainContent = document.getElementById("mainContent");
+        const passwordInput = document.getElementById("passwordInput");
+        const submitPassword = document.getElementById("submitPassword");
+
+        // The original code had a hidden .tabs div which should be removed.
+        const oldTabs = document.querySelector(".tabs");
+        if (oldTabs) oldTabs.remove();
+
+        submitPassword.addEventListener("click", function () {
+          if (passwordInput.value.toLowerCase() === "kunthani") {
+            passwordModal.style.opacity = "0";
+            setTimeout(() => {
+              passwordModal.style.display = "none";
+              welcomeScreen.style.display = "flex";
+
+              setTimeout(() => {
+                welcomeScreen.style.opacity = "0";
+                setTimeout(() => {
+                  welcomeScreen.style.display = "none";
+                  mainContent.style.display = "block";
+                }, 800);
+              }, 2500);
+            }, 500);
+          } else {
+            passwordInput.value = "";
+            passwordInput.placeholder = "Try again, my love...";
+            passwordInput.style.borderColor = "#ff4d4d";
+            setTimeout(() => {
+              passwordInput.style.borderColor = "#ffb7c5";
+              passwordInput.placeholder = "Our special word...";
+            }, 1500);
+          }
+        });
+
+        // Allow Enter key to submit password
+        passwordInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            submitPassword.click();
+          }
+        });
+
+        // Tab switching (Uses .nav-tab)
+        const tabs = document.querySelectorAll(".nav-tab");
+        const tabContents = document.querySelectorAll(".tab-content");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            const targetTab = this.getAttribute("data-tab");
+
+            // Update active tab
+            tabs.forEach((t) => t.classList.remove("active"));
+            this.classList.add("active");
+
+            // Show corresponding content
+            tabContents.forEach((content) => {
+              content.classList.remove("active");
+              if (content.id === targetTab) {
+                content.classList.add("active");
+              }
+            });
+          });
+        });
+
+        // Expandable love letter
+        const loveLetter = document.getElementById("loveLetter");
+        loveLetter.addEventListener("click", function () {
+          this.classList.toggle("expanded");
+          const headerText = this.querySelector(".letter-header span");
+          if (this.classList.contains("expanded")) {
+            headerText.textContent = "👆 Click to close";
+          } else {
+            headerText.textContent = "👇 Click to open";
+          }
+        });
+
+        // List of song audio files (ensure these paths are correct)
+        const songs = {
+          unakaga_poranthene:
+            "./unakaga_poranthene_Balram_Sandhya_SP_Charan_Anu_Anand.mp3",
+          Engeyo_Partha: "./Engeyo_Partha_-_Udit_Narayan.mp3",
+        };
+
+        // Create audio elements
+        const audioPlayers = {};
+        Object.keys(songs).forEach((title) => {
+          if (songs[title]) {
+            audioPlayers[title] = new Audio(songs[title]);
+          }
+        });
+
+        // Select all song buttons
+        const songButtons = document.querySelectorAll(".song");
+
+        // Add event listeners
+        songButtons.forEach((song) => {
+          const title = song.querySelector("h4").innerText;
+          const button = song.querySelector(".song-icon");
+          const audio = audioPlayers[title];
+
+          if (audio) {
+            button.addEventListener("click", () => {
+              // Pause all other songs
+              Object.values(audioPlayers).forEach((a) => {
+                if (a !== audio && !a.paused) {
+                  a.pause();
+                  // Find the corresponding button and reset its icon
+                  document.querySelectorAll(".song").forEach((s) => {
+                    if (s.querySelector("h4").innerText !== title) {
+                      s.querySelector(".song-icon").innerText = "🎵";
+                    }
+                  });
+                }
+              });
+
+              // Toggle play / pause
+              if (audio.paused) {
+                audio.play();
+                button.innerText = "⏸"; // Change icon while playing
+              } else {
+                audio.pause();
+                button.innerText = "🎵"; // Back to music icon
+              }
+
+              // Reset icon when song ends
+              audio.addEventListener("ended", () => {
+                button.innerText = "🎵";
+              });
+            });
+          } else {
+            // Handle missing audio file feedback
+            button.title = "Audio file not found.";
+            button.style.opacity = 0.5;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
